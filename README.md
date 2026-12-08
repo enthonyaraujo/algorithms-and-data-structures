@@ -13,7 +13,7 @@ Repositório acadêmico de materiais de estudo, exercícios e projetos desenvolv
 
 [Portal de estudos](https://enthonyaraujo.github.io/algorithms-and-data-structures/).
 
-O portal utiliza os mesmos arquivos Markdown deste repositório. Para publicar, configure Settings > Pages > Deploy from a branch > main > / (root). O Obsidian continua utilizando a pasta do repositório como cofre, sem duplicação das anotações.
+O portal utiliza os mesmos arquivos Markdown deste repositório. Para publicar, configure Settings > Pages > Deploy from a branch > main > / (root). O Obsidian continua utilizando a raiz do repositório como cofre, sem duplicação das anotações. O portal lê diretamente os arquivos Markdown, com suporte a tabelas, imagens, fórmulas KaTeX, diagramas Mermaid, índice de tópicos e busca. Os documentos adicionais dos projetos estão disponíveis no menu lateral.
 
 ## Conteúdo
 
@@ -57,6 +57,9 @@ algorithms-and-data-structures/
 │   └── projetos/
 │       ├── biblioteca_ibge/
 │       └── hash_table/
+├── site/                           # Estilos e lógica do portal
+├── index.html                     # Entrada do GitHub Pages
+├── .nojekyll                       # Publicação estática sem Jekyll
 ├── .obsidian/
 ├── .gitignore
 └── README.md
@@ -127,3 +130,15 @@ make run
 ## Visualização dos materiais
 
 As anotações podem ser consultadas diretamente no GitHub ou localmente pelo [Obsidian](https://obsidian.md/). Para utilizar o Obsidian, abra a pasta `algorithms-and-data-structures` como um cofre. Os materiais incluem fórmulas matemáticas em LaTeX, diagramas Mermaid e imagens de apoio.
+
+### Pré-visualização local
+
+Para consultar o portal sem publicar, execute na raiz do repositório:
+
+```bash
+python3 -m http.server 8000
+```
+
+Acesse `http://localhost:8000/`. O portal carrega os Markdown diretamente, portanto precisa de um servidor HTTP (não deve ser aberto com `file://`). As bibliotecas de renderização são carregadas por CDN, com versões fixadas.
+
+As notas originais permanecem compatíveis com o Obsidian. Para adicionar uma nota à navegação principal, inclua seu caminho no catálogo `pages` em `site/app.js`. Links Markdown relativos entre notas também são reconhecidos pelo leitor.
