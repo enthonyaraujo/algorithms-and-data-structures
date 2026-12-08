@@ -11,7 +11,7 @@ Este repositório é estruturado como um cofre do **[Obsidian](https://obsidian.
 | Módulo | Conteúdo Principal | Teoria | Prática / Códigos |
 | :--- | :--- | :--- | :--- |
 | **01. Fundamentos e Lógica** | Tipos primitivos, operadores, controle de fluxo, vetores, matrizes e funções (C23) | [01 - Fundamentos e Lógica](01-logica-fundamentos/01%20-%20Fundamentos%20e%20L%C3%B3gica.md) | [Códigos](01-logica-fundamentos/src/) |
-| **02. Estruturas de Dados 1** | Ponteiros, alocação dinâmica (`malloc`/`free`), `struct`, listas encadeadas, pilhas e filas | [02 - Estruturas de Dados 1](02-estruturas-de-dados-1/02%20-%20Estruturas%20de%20Dados%201.md) | [Implementações](02-estruturas-de-dados-1/src/) |
+| **02. Estruturas de Dados 1** | Ponteiros, alocação dinâmica (`malloc`/`free`), `struct`, listas encadeadas, pilhas e filas | [02 - Estruturas de Dados 1](02-estruturas-de-dados-1/02%20-%20Estruturas%20de%20Dados%201.md) | [Implementações](02-estruturas-de-dados-1/src/) • [Projetos](02-estruturas-de-dados-1/projetos/) |
 | **03. Estruturas de Dados 2** | Árvores binárias, percursos, árvores binárias de busca (BST), tabelas de dispersão e grafos | [03 - Estruturas de Dados 2](03-estruturas-de-dados-2/03%20-%20Estruturas%20de%20Dados%202.md) | [Implementações](03-estruturas-de-dados-2/src/) • [Projetos](03-estruturas-de-dados-2/projetos/) |
 
 ---
@@ -27,7 +27,9 @@ c_lang/
 ├── 02-estruturas-de-dados-1/       # Memória física, ponteiros e estruturas lineares
 │   ├── 02 - Estruturas de Dados 1.md
 │   ├── assets/                    # Diagramas e imagens conceituais
-│   └── src/                       # Implementações em C (listas, pilhas, filas)
+│   ├── src/                       # Implementações em C (listas, pilhas, filas)
+│   └── projetos/                  # Trabalhos de AED I
+│       └── auto-repair-shop/       # Sistema de gerenciamento de oficina mecânica
 ├── 03-estruturas-de-dados-2/       # Estruturas hierárquicas e avançadas
 │   ├── 03 - Estruturas de Dados 2.md
 │   ├── src/                       # Implementações em C (árvores binárias e BST)
@@ -36,6 +38,16 @@ c_lang/
 │       └── hash_table/             # Tabela hash e análise experimental
 └── .obsidian/                     # Preferências do cofre Obsidian
 ```
+
+---
+
+## Projetos — AED I
+
+| Projeto | Conteúdo |
+| :--- | :--- |
+| [Oficina mecânica](02-estruturas-de-dados-1/projetos/auto-repair-shop/) | Cadastro de clientes e veículos, gerenciamento de ordens de serviço, relatórios, validações e persistência em arquivos. |
+
+O projeto mantém seus códigos, manual de uso e créditos acadêmicos originais. Consulte o [manual de uso](02-estruturas-de-dados-1/projetos/auto-repair-shop/Manual_de_Uso_Sistema_de_Gerenciamento_para_Oficina_Mec%C3%A2nica.pdf) para instruções detalhadas.
 
 ---
 
