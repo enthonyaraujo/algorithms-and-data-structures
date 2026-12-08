@@ -23,4 +23,4 @@ As instruções de compilação e execução estão na documentação de cada pr
 
 ## Obsidian
 
-Abra a raiz do repositório como um cofre no [Obsidian](https://obsidian.md/). As mesmas anotações são exibidas no portal.
+Abra a raiz do repositório como um cofre no [Obsidian](https://obsidian.md/). As mesmas anotações são sincronizadas e exibidas no Study Portal, responsável pela publicação centralizada.
