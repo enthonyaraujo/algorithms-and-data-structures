@@ -2,7 +2,7 @@
 
 Anotações, exercícios e projetos em C das disciplinas de Engenharia de Computação da UFERSA.
 
-[Acessar portal de estudos](https://enthonyaraujo.github.io/algorithms-and-data-structures/)
+[Acessar portal de estudos](https://enthonyaraujo.github.io/study-portal/aed/)
 
 ## Disciplinas
 
