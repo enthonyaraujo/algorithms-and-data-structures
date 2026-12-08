@@ -1,0 +1,329 @@
+% Apresentação Beamer Simplificada - Configuração 40
+% Disciplina: Algoritmos e Estrutura de Dados II
+% Autores: Enthony Araujo de Oliveira & Douglas Patrick Cardozo Freitas
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{Madrid}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\usepackage{lmodern}
+\usepackage{booktabs,array,listings}
+
+% Configurações visuais limpas
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\leavevmode\hbox{%
+\begin{beamercolorbox}[wd=.75\paperwidth,ht=2.5ex,dp=1.1ex,leftskip=1em]{author in head/foot}%
+Enthony \& Douglas \hspace{1.5em} Tabela Hash -- Configuração 40
+\end{beamercolorbox}%
+\begin{beamercolorbox}[wd=.25\paperwidth,ht=2.5ex,dp=1.1ex,rightskip=1em plus1fil]{date in head/foot}%
+\hfill\insertframenumber/\inserttotalframenumber
+\end{beamercolorbox}}}
+
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\bfseries\color{blue!70!black},
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single,
+  rulecolor=\color{blue!20},
+  aboveskip=3pt,
+  belowskip=3pt
+}
+
+\title[Tabela Hash -- Configuração 40]{Tabela Hash: Índice de Palavras}
+\subtitle{Configuração 40: E1.1 / H4 / C2 / A4}
+\author{Enthony Araujo de Oliveira \and Douglas Patrick Cardozo Freitas}
+\institute{Estrutura de Dados II \\ Professor: Kennedy Lopes}
+\date{}
+
+\begin{document}
+
+% -----------------------------------------------------------------------------
+% SLIDE 1: Capa
+% -----------------------------------------------------------------------------
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% SLIDE 2: Configuração Atribuída
+% -----------------------------------------------------------------------------
+\begin{frame}{Nossa Configuração: Nº 40}
+  \small
+  \renewcommand{\arraystretch}{1.15}
+  \begin{table}
+    \centering
+    \begin{tabular}{@{}clp{8.2cm}@{}}
+      \toprule
+      \textbf{Código} & \textbf{Definição} & \textbf{Implementação no Projeto} \\
+      \midrule
+      \textbf{E1.1} & Endereçamento aberto fixo & Vetor estático alocado uma única vez com $m$ posições. \\
+      \textbf{H4}   & Função de Dobra & Conversão para 64 bits e soma de blocos decimais de 4 dígitos. \\
+      \textbf{C2}   & Sondagem Linear & Busca a próxima posição sequencial: $(h + i) \bmod m$. \\
+      \textbf{A4}   & Índice de Palavras & Chave (palavra normalizada), valor (frequência e linhas). \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+
+  \normalsize
+  \vspace{-0.5em}
+  \begin{block}{Implementação Própria em C11}
+    Sem uso de estruturas prontas (como \texttt{dict} ou \texttt{unordered\_map}). Apenas vetores contíguos em memória, ponteiros nativos e biblioteca padrão.
+  \end{block}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% SLIDE 3: A Aplicação (A4)
+% -----------------------------------------------------------------------------
+\begin{frame}{Aplicação A4: Índice de Palavras}
+  \small
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \textbf{1. Normalização das Chaves}
+      \begin{itemize}
+        \item Letras convertidas para minúsculas.
+        \item Remoção de acentos (\'a, \'e, \'o, \c{c} $\rightarrow$ a, e, o, c).
+        \item Descarte de pontuações e símbolos.
+        \item Limite máximo de 255 caracteres por chave.
+      \end{itemize}
+
+    \column{0.48\textwidth}
+      \textbf{2. Registro Armazenado}
+      \begin{itemize}
+        \item \textbf{Chave:} palavra normalizada.
+        \item \textbf{Frequência:} total de ocorrências.
+        \item \textbf{Linhas:} vetor dinâmico com números de linha distintos onde a palavra apareceu.
+      \end{itemize}
+  \end{columns}
+
+  \vspace{0.8em}
+  \normalsize
+  \begin{exampleblock}{Exemplo Prático}
+    Texto: \texttt{"Linha 1: Hash, hash! / Linha 2: Colisão na tabela."}\\
+    $\rightarrow$ Chave \texttt{"hash"}: frequência = 2, linhas = [1].\\
+    $\rightarrow$ Chave \texttt{"colisao"}: frequência = 1, linhas = [2].
+  \end{exampleblock}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% SLIDE 4: Função Hash por Dobra (H4)
+% -----------------------------------------------------------------------------
+\begin{frame}{Função Hash por Dobra (H4)}
+  A chave textual é transformada em um índice válido $[0, m-1]$ em 3 passos:
+
+  \begin{enumerate}
+    \setlength{\itemsep}{0.6em}
+    \item \textbf{Texto $\rightarrow$ Inteiro 64 bits (Base 131):}\\
+      Acumula o código de cada byte com multiplicador primo:\\
+      $\text{número} = \text{número} \times 131 + \text{byte}$ \quad (Exemplo: \texttt{"hash"} $\rightarrow$ $235481250$)
+    
+    \item \textbf{Fatiamento e Soma (Dobra H4):}\\
+      Divide o número em blocos decimais de 4 dígitos ($\% 10000$) e soma:\\
+      $235481250 \rightarrow 2 + 3548 + 1250 = \mathbf{4800}$
+
+    \item \textbf{Mapeamento para a Tabela:}\\
+      $\text{índice} = \text{soma} \bmod m \implies \text{Para } m = 2: \quad 4800 \bmod 2 = \mathbf{0}$.
+  \end{enumerate}
+
+  \begin{alertblock}{Determinismo Matemático}
+    A mesma palavra sempre resulta no mesmo índice inicial, respeitando $0 \le \text{índice} < m$.
+  \end{alertblock}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% SLIDE 5: Sondagem Linear (C2) e Colisão Intencional
+% -----------------------------------------------------------------------------
+\begin{frame}{Sondagem Linear (C2)}
+  \textbf{Fórmula de Sondagem:}
+  $$p_i(k) = (h(k) + i) \bmod m, \quad \text{para } i = 0, 1, 2, \dots, m-1$$
+
+  \begin{block}{Demonstração de Colisão Intencional ($m = 2$)}
+    As palavras \texttt{"hash"} e \texttt{"tabela"} geram o mesmo índice base: $h = 0$.
+  \end{block}
+
+  \footnotesize
+  \renewcommand{\arraystretch}{1.15}
+  \centering
+  \begin{tabular}{@{}cccl@{}}
+    \toprule
+    \textbf{Chave} & \textbf{Índice Base ($h$)} & \textbf{Posição} & \textbf{Comportamento} \\
+    \midrule
+    \texttt{"hash"}   & 0 & \textbf{0} & Posição 0 vazia $\rightarrow$ Inserida no índice 0. \\
+    \texttt{"tabela"} & 0 & \textbf{1} & Posição 0 ocupada $\rightarrow$ Avança $i=1 \rightarrow$ Inserida no índice 1. \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.8em}
+  \normalsize
+  \begin{itemize}
+    \item Contador de colisões da tabela é incrementado para 1.
+    \item O operador módulo ($\% m$) garante percurso circular fechado sobre o vetor.
+  \end{itemize}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% SLIDE 6: O Estado REMOVIDO (Tombstone)
+% -----------------------------------------------------------------------------
+\begin{frame}{Remoção em Endereçamento Aberto: O Marcador REMOVIDO}
+  Cada posição da tabela possui um estado: \textbf{VAZIO}, \textbf{OCUPADO} ou \textbf{REMOVIDO}.
+
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \begin{alertblock}{O Erro Clássico}
+        Se ao remover \texttt{"hash"} marcássemos a posição 0 como \textbf{VAZIO}:\\
+        \vspace{0.4em}
+        A busca por \texttt{"tabela"} começaria no índice 0, veria \textbf{VAZIO} e \textbf{abortaria prematuramente}, alegando chave inexistente!
+      \end{alertblock}
+
+    \column{0.48\textwidth}
+      \begin{exampleblock}{A Solução com REMOVIDO}
+        Marcamos a posição 0 como \textbf{REMOVIDO}:\\
+        \vspace{0.4em}
+        \begin{itemize}
+          \item A \textbf{Busca} não para: continua avançando até achar a chave ou um \textbf{VAZIO}.
+          \item A \textbf{Inserção} pode reutilizar o espaço marcado como removido.
+        \end{itemize}
+      \end{exampleblock}
+  \end{columns}
+
+  \vspace{0.8em}
+  \centering
+  \small
+  \textbf{Critério de parada da busca:} Encontrar a chave, encontrar \texttt{VAZIO} ou visitar $m$ posições.
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% SLIDE 7: Testes Obrigatórios de Correção
+% -----------------------------------------------------------------------------
+\begin{frame}{Validação: 8 Testes de Correção Obrigatórios}
+  Todos os casos foram validados pelo menu interativo com capacidade mínima $m = 2$:
+
+  \renewcommand{\arraystretch}{1.15}
+  \scriptsize
+  \begin{table}
+    \centering
+    \begin{tabular}{lll}
+      \toprule
+      \textbf{Caso de Teste} & \textbf{Entrada} & \textbf{Resultado Obtido} \\
+      \midrule
+      1. Tabela Vazia         & Buscar \texttt{"hash"}              & Chave não encontrada (OK) \\
+      2. Inserção e Busca     & Inserir e buscar \texttt{"hash"}    & Encontrada com frequência 1 (OK) \\
+      3. Chave Inexistente    & Buscar \texttt{"ausente"}           & Chave não encontrada (OK) \\
+      4. Inserção Duplicada   & Inserir \texttt{"hash"} novamente   & Rejeitada com \texttt{RES\_DUPLICADA} (OK) \\
+      5. Colisão Demonstrada  & Inserir \texttt{"tabela"}           & Inserida no índice 1; colisões = 1 (OK) \\
+      6. Tabela Cheia (E1.1)  & Inserir terceira chave              & Rejeitada com \texttt{RES\_CHEIA} (OK) \\
+      7. Remoção em Colisão   & Remover \texttt{"hash"}             & \texttt{"tabela"} continua acessível (OK) \\
+      8. Atualização          & Atualizar freq de \texttt{"tabela"} & Frequência alterada; chave preservada (OK) \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% SLIDE 8: Análise Experimental
+% -----------------------------------------------------------------------------
+\begin{frame}{Análise Experimental de Desempenho}
+  \small
+  \begin{itemize}
+    \item \textbf{Cenários:} 100, 1.000 e 10.000 chaves sintéticas.
+    \item \textbf{Capacidade:} $m = 2n$ (fator de carga constante $\alpha = n/m = 0,50$).
+    \item \textbf{Metodologia:} \textbf{5 repetições} por cenário, medindo tempos de CPU (\texttt{clock()}).
+  \end{itemize}
+
+  \vspace{-0.5em}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{table}
+    \centering
+    \begin{tabular}{rrrrrrr}
+      \toprule
+      \textbf{$n$} & \textbf{$m$} & \textbf{$\alpha$} & \textbf{Colisões} & \textbf{Inserção (ms)} & \textbf{Busca Presente (ms)} & \textbf{Busca Ausente (ms)} \\
+      \midrule
+      100    & 200    & 0,50 & 18    & 0,021 & 0,012 & 0,034 \\
+      1.000  & 2.000  & 0,50 & 304   & 0,277 & 0,114 & 0,234 \\
+      10.000 & 20.000 & 0,50 & 4.953 & 2,542 & 1,174 & 3,136 \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+
+  \normalsize
+  \vspace{-0.5em}
+  \begin{block}{Interpretação dos Tempos}
+    Os tempos medem o lote inteiro de $n$ operações. Para 10.000 chaves, cada busca individual leva em média apenas \textbf{0,11 microssegundos}.
+  \end{block}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% SLIDE 9: Discussão dos Resultados
+% -----------------------------------------------------------------------------
+\begin{frame}{Discussão dos Resultados}
+  \begin{itemize}
+    \setlength{\itemsep}{0.8em}
+    \item \textbf{Busca Presente vs. Busca Ausente:}\\
+      A busca por chave existente para no momento em que a chave coincide ($O(1)$ médio).\\
+      A busca ausente precisa percorrer o bloco de colisão até encontrar um \textbf{VAZIO}.
+
+    \item \textbf{Agrupamento da Sondagem Linear (C2):}\\
+      Sondagem linear pode formar blocos contíguos (\textit{clustering primário}). Com $\alpha = 0,50$, o espaçamento foi suficiente para garantir alta eficiência.
+
+    \item \textbf{Vetor Estático (E1.1):}\\
+      Capacidade fixa escolhida no início. Não há custo de redimensionamento em tempo de execução.
+  \end{itemize}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% SLIDE 10: Roteiro para Demonstração Prática
+% -----------------------------------------------------------------------------
+\begin{frame}[fragile]{Demonstração no Terminal}
+  Comandos diretos para demonstrar ao professor:
+
+  \vspace{0.4em}
+  \textbf{1. Compilar:}
+  \begin{lstlisting}[language=bash]
+gcc -std=c11 -Wall -O2 src/tabela.c src/aplicacao.c src/main.c -o hashapp
+gcc -std=c11 -Wall -O2 src/tabela.c src/experimentos.c -o experimentos
+  \end{lstlisting}
+
+  \textbf{2. Demonstração de colisão e remoção ($m = 2$):}
+  \begin{lstlisting}[language=bash]
+./hashapp 2
+  \end{lstlisting}
+
+  \textbf{3. Indexação do texto com arquivo ($m = 64$):}
+  \begin{lstlisting}[language=bash]
+./hashapp 64 < dados/demo_config40.txt
+  \end{lstlisting}
+
+  \textbf{4. Rodar medições experimentais (5 repetições):}
+  \begin{lstlisting}[language=bash]
+./experimentos
+  \end{lstlisting}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% SLIDE 11: Conclusão
+% -----------------------------------------------------------------------------
+\begin{frame}{Conclusão}
+  \begin{itemize}
+    \setlength{\itemsep}{1em}
+    \item \textbf{Fidelidade Total à Configuração 40:}\\
+      Estrutura estática ($E1.1$), dobra ($H4$), sondagem linear ($C2$) e índice de palavras ($A4$).
+    \item \textbf{Integridade Algorítmica:}\\
+      Uso correto do marcador \texttt{REMOVIDO} para manter a cadeia de busca intacta.
+    \item \textbf{Validação Prática e Experimental:}\\
+      8 testes de correção validados e medições com 5 repetições comprovando alta velocidade sob $\alpha = 0,50$.
+  \end{itemize}
+
+  \vspace{1.5em}
+  \begin{center}
+    \Large \textbf{Obrigado!} \\
+    \vspace{0.4em}
+    \normalsize Estamos prontos para perguntas e demonstração prática.
+  \end{center}
+\end{frame}
+
+\end{document}
