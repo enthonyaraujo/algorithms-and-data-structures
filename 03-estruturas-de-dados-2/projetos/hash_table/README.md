@@ -35,7 +35,7 @@ Recompile depois de alterar os fontes.
 ```
 
 O roteiro com entradas, resultados esperados e obtidos está em
-`resultados/testes_manuais.md`. Para salvar as medições:
+[resultados/testes_manuais.md](resultados/testes_manuais.md). Para salvar as medições:
 
 ```bash
 make run
@@ -93,5 +93,7 @@ as próximas n são ausentes. Mede-se tempo de CPU por lote, em ms, sem geraçã
 das chaves, leitura de arquivo ou normalização. Para tempo por operação, dividir por n.
 A mesma sequência e a mesma regra de medição são usadas em cada repetição.
 A tabela não redimensiona. Tempos dependem da máquina e da resolução de `clock()`.
-Resultados e interpretação estão em `resultados/`.
+Consulte as [medições originais](resultados/experimentos_config40.md) e a
+[análise experimental](resultados/analise.md). Os registros foram preservados
+a partir da documentação original do projeto; novos resultados dependem da máquina.
 

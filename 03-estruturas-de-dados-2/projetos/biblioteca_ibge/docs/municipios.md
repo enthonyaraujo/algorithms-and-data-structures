@@ -1,3 +1,6 @@
+# Municípios brasileiros (IBGE)
+
+```text
 1100015: Alta Floresta D'Oeste
 1100023: Ariquemes
 1100031: Cabixi
@@ -5569,3 +5572,4 @@
 5222203: Vila Boa
 5222302: Vila Propício
 5300108: Brasília
+```

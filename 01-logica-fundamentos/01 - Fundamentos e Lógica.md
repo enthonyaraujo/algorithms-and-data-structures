@@ -271,7 +271,6 @@ bool verificar_aprovacao(float media) {
 ## Desafios Práticos
 
 Pratique a depuração de erros sutis de lógica e escopo:
-- [[Desafios de Depuração|Acessar Desafios de Lógica de Programação]]
-- Códigos-fonte e soluções disponíveis em [`src/`](src/)
+- [Códigos-fonte dos desafios de depuração](src/).
 
 

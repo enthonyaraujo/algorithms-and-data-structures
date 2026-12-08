@@ -7,4 +7,4 @@ run:
 	./experimentos > resultados/experimentos_config40.md
 
 clean: 
-	rm -rf experimentos hashapp resultados
+	rm -f experimentos hashapp

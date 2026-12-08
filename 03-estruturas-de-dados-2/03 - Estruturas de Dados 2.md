@@ -8,8 +8,8 @@ Uma árvore é uma estrutura de dados não linear e hierárquica composta por **
 #### 1.1.1 Nó (_Node_)
 É a unidade básica de armazenamento da árvore. Cada nó armazena:
 
-2. O **valor/informação** (como um número, caractere ou registro).
-3. Os **ponteiros de ligação** que armazenam o endereço de memória de seus nós filhos.
+1. O **valor/informação** (como um número, caractere ou registro).
+2. Os **ponteiros de ligação** que armazenam o endereço de memória de seus nós filhos.
 
 #### 1.1.2 Raiz (_Root Node_)
 É o nó de entrada absoluto da hierarquia (no exemplo, o nó **`A`**).
@@ -158,7 +158,7 @@ O cálculo é feito contando o número de arestas do nó raiz (**A**) até o nó
 - **Nível 2:** E (2 arestas: A $\to$ B $\to$ E)
     
 - **Nível 3:** J (3 arestas: A $\to$ B $\to$ E $\to$ J)
-#### 1.2.4 Grau
+#### 1.2.5 Grau
 O **grau** de um **nó** corresponde a quantidade de filhos.
 - Grau de B: **2**
 - Grau de E: **1**
@@ -292,7 +292,7 @@ int main(){
 }
 ```
 
-## 2.4 Percursos
+### 2.4 Percursos
 Existem dois tipos de percursos:
 - Percurso em Largura
 - Percurso em Profundidade
