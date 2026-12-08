@@ -9,6 +9,12 @@ Repositório acadêmico de materiais de estudo, exercícios e projetos desenvolv
 | Curso | Engenharia de Computação |
 | Linguagem | C |
 
+## Acesso pelo navegador
+
+[Portal de estudos](https://enthonyaraujo.github.io/algorithms-and-data-structures/).
+
+O portal utiliza os mesmos arquivos Markdown deste repositório. Para publicar, configure Settings > Pages > Deploy from a branch > main > / (root). O Obsidian continua utilizando a pasta do repositório como cofre, sem duplicação das anotações.
+
 ## Conteúdo
 
 Os materiais estão organizados por disciplina, com anotações teóricas em Markdown, exemplos de código e projetos práticos.
@@ -34,7 +40,7 @@ Cada projeto possui documentação própria, código-fonte e os créditos de seu
 ## Estrutura do repositório
 
 ```text
-c_lang/
+algorithms-and-data-structures/
 ├── 00-exercicios/
 ├── 01-logica-fundamentos/
 │   ├── 01 - Fundamentos e Lógica.md
@@ -65,8 +71,8 @@ c_lang/
 - Git para obter uma cópia local do repositório (opcional).
 
 ```bash
-git clone https://github.com/enthonyaraujo/c_lang.git
-cd c_lang
+git clone https://github.com/enthonyaraujo/algorithms-and-data-structures.git
+cd algorithms-and-data-structures
 ```
 
 ### Programas individuais
@@ -120,4 +126,4 @@ make run
 
 ## Visualização dos materiais
 
-As anotações podem ser consultadas diretamente no GitHub ou localmente pelo [Obsidian](https://obsidian.md/). Para utilizar o Obsidian, abra a pasta `c_lang` como um cofre. Os materiais incluem fórmulas matemáticas em LaTeX, diagramas Mermaid e imagens de apoio.
+As anotações podem ser consultadas diretamente no GitHub ou localmente pelo [Obsidian](https://obsidian.md/). Para utilizar o Obsidian, abra a pasta `algorithms-and-data-structures` como um cofre. Os materiais incluem fórmulas matemáticas em LaTeX, diagramas Mermaid e imagens de apoio.
