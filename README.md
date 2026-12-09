@@ -2,7 +2,7 @@
 
 Anotações, exercícios e projetos em C das disciplinas de Engenharia de Computação da UFERSA.
 
-[Acessar portal de estudos](https://enthonyaraujo.github.io/study-portal/aed/)
+[Acessar portal de estudos](https://enthonyaraujo.github.io/eng-comp/aed/)
 
 ## Disciplinas
 
@@ -23,4 +23,4 @@ As instruções de compilação e execução estão na documentação de cada pr
 
 ## Obsidian
 
-Abra a raiz do repositório como um cofre no [Obsidian](https://obsidian.md/). As mesmas anotações são sincronizadas e exibidas no Study Portal, responsável pela publicação centralizada.
+Abra a raiz do repositório como um cofre no [Obsidian](https://obsidian.md/). As mesmas anotações são sincronizadas e exibidas no Portal de Estudos, responsável pela publicação centralizada.
